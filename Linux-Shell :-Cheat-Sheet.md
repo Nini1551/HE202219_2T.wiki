@@ -40,11 +40,11 @@
 * **whoami** : affiche l’utilisateur actuel du système
   
 ## Opérateurs
-> * COMMANDE **>** FICHIER : écrit le résultat de la commande dans un fichier (écrase le contenu du fichier)
-> * COMMANDE **>>** FICHIER : écrit le résultat de la commande dans un fichier (ajoute au contenu du fichier)
-> * COMMANDE **<** FICHIER : utilise le contenu d’un fichier comme paramètre de la commande
-> * COMMANDE1 **|** COMMANDE2 : applique le résultat de la 1re commande comme paramètre à la 2e commande
-> * COMMANDE1 **&&** COMMANDE2 : exécute la 2e commande si la 1re ne produit pas d’erreurs
+* COMMANDE **>** FICHIER : écrit le résultat de la commande dans un fichier (écrase le contenu du fichier)
+* COMMANDE **>>** FICHIER : écrit le résultat de la commande dans un fichier (ajoute au contenu du fichier)
+* COMMANDE **<** FICHIER : utilise le contenu d’un fichier comme paramètre de la commande
+* COMMANDE1 **|** COMMANDE2 : applique le résultat de la 1re commande comme paramètre à la 2e commande
+* COMMANDE1 **&&** COMMANDE2 : exécute la 2e commande si la 1re ne produit pas d’erreurs
   
 ## Processus
 * **ps** : affiche les processus actifs sur le système
