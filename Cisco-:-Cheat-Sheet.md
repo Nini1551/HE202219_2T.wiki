@@ -11,6 +11,16 @@ ip address **X.X.X.X** 255.255.**X.X**
 no shutdown  
 exit  
   
+int **AAA**  
+no ip address  
+no shutdown  
+exit  
+  
+int **AAA.N**  
+encapsulation dot1Q **N**  
+ip address **X.X.X.X** 255.255.**X.X**  
+exit  
+  
 ip route 0.0.0.0 0.0.0.0 s**X**  
   
 router rip  
@@ -31,7 +41,21 @@ enable
 configure terminal  
 hostname **XXXXXXX**  
 ip default-gateway **X.X.X.X**  
-int vlan1  
+
+int f**DEFAULT_VLAN**  
+switchport mode access  
+exit  
+  
+int f**X/X**  
+switchport access vlan **X**  
+switchport mode access  
+exit  
+  
+int f**X/X**  
+switchport mode trunk  
+exit  
+  
+int vlan **DEFAULT**  
 ip address **X.X.X.X** 255.255.**X.X**  
 no shutdown  
 exit  
