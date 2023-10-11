@@ -41,7 +41,11 @@ enable
 configure terminal  
 hostname **XXXXXXX**  
 ip default-gateway **X.X.X.X**  
-
+  
+int vlan**X**  
+name **XXXXXXX**  
+exit  
+  
 int f**DEFAULT_VLAN**  
 switchport mode access  
 exit  
