@@ -42,7 +42,7 @@ configure terminal
 hostname **XXXXXXX**  
 ip default-gateway **X.X.X.X**  
   
-int vlan**X**  
+vlan **X**  
 name **XXXXXXX**  
 exit  
   
