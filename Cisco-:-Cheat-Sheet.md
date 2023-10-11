@@ -53,6 +53,8 @@ exit
 int f**X/X**  
 switchport access vlan **X**  
 switchport mode access  
+switchport port-security  
+switchport port-security mac-address sticky  
 exit  
   
 int f**X/X**  
