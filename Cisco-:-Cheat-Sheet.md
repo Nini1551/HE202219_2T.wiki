@@ -57,13 +57,54 @@ switchport port-security
 switchport port-security mac-address sticky  
 exit  
   
-int f**X/X**  
+int range f**X/X-Y**    
+switchport trunk native vlan **XX**  
 switchport mode trunk  
 exit  
   
-int vlan **DEFAULT**  
+int vlan **XXX**  
 ip address **X.X.X.X** 255.255.**X.X**  
 no shutdown  
+exit  
+  
+end  
+copy run start  
+  
+  
+## SWITCH LAYER 3 IP
+  
+enable  
+configure terminal  
+hostname **XXXXXXX**  
+ip routing  
+  
+vlan **X**  
+name **XXXXXXX**  
+exit  
+  
+int range f**X/X-Y**  
+switchport trunk native vlan **XX**  
+switchport trunk encapsulation dot1q  
+switchport mode trunk  
+exit  
+  
+int vlan **XXX**  
+ip address **X.X.X.X** **255.255.X.X**  
+no shutdown  
+  
+int **XXX**  
+no switchport  
+ip address **X.X.X.X** **255.255.X.X**  
+no shutdown  
+  
+ip route 0.0.0.0 0.0.0.0 s**X**  
+  
+router rip  
+version 2  
+default-information originate  
+  
+network **X.X.X.X**  
+  
 exit  
   
 end  
