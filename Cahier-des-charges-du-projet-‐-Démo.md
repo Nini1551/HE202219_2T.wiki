@@ -64,4 +64,4 @@ Pour les réunions avec la cliente, nous proposons la répartition suivante :
 * **Phase 3** : Deux réunion de 30min-1h (une au milieu du développement et une à la fin)
 * **Phase 4** : Deux réunions d'1h par semaine
   
-Nous proposons une newsletter quotidienne de l'avancée synthétique ou technique de l'évolution du projet en fonction des préférences de la cliente.
+Nous proposons des comptes-rendus quotidiens de l'avancée synthétique ou technique de l'évolution du projet en fonction des préférences de la cliente.
