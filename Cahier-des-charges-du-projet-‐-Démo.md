@@ -1,4 +1,4 @@
-# Cahier des charges : Plateforme de Gestion de sites web
+# Cahier des charges : Plateforme de Gestion de sites web (15/10/23)
 
 ## Contexte
 La cliente, Mme DURANT Géraldine est développeuse fullstack depuis plus de 10 ans.  
