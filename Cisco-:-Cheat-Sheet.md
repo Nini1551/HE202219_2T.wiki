@@ -21,13 +21,14 @@ encapsulation dot1Q **N**
 ip address **X.X.X.X** 255.255.**X.X**  
 exit  
   
-ip route 0.0.0.0 0.0.0.0 s**X**  
+ip route 0.0.0.0 0.0.0.0 **X.X.X.X**  
   
 router rip  
 version 2  
 default-information originate  
   
 network **X.X.X.X**  
+passive-interface **AAA.N**
   
 exit  
   
@@ -84,7 +85,6 @@ exit
   
 int range f**X/X-Y**  
 switchport trunk native vlan **XX**  
-switchport trunk encapsulation dot1q  
 switchport mode trunk  
 exit  
   
@@ -97,13 +97,14 @@ no switchport
 ip address **X.X.X.X** **255.255.X.X**  
 no shutdown  
   
-ip route 0.0.0.0 0.0.0.0 s**X**  
+ip route 0.0.0.0 0.0.0.0 **X.X.X.X**  
   
 router rip  
 version 2  
 default-information originate  
   
 network **X.X.X.X**  
+passive-interface vlan **N**  
   
 exit  
   
@@ -119,7 +120,7 @@ enable secret **XXXXXXX**
 ip domain-name **XXX.XXX**  
 line vty 0 X  
 password **XXXXXXX**  
-login  
+login local   
 transport input telnet  
 exit  
 service password-encryption  
@@ -142,5 +143,6 @@ exit
 crypto key generate rsa  
 1024  
   
+ip ssh version 2  
 end  
 copy run start  
