@@ -112,6 +112,29 @@ end
 copy run start  
   
   
+## NAT
+enable  
+configure terminal  
+  
+int **X_IN**  
+ip nat inside  
+exit  
+
+int **X_OUT**  
+ip nat outside  
+exit  
+  
+ip nat inside source list **N** interface **X_OUT** overload  
+access-limit **N** permit **X.X.X.X_NETWORK** **0.0.X.X**  
+/  
+ip nat inside source static **X.X.X.X_IN** **X.X.X.X_OUT**  
+/  
+ip nat inside source static tcp **X.X.X.X_IN** **PORT_IN** **X.X.X.X_OUT** **PORT_OUT**  
+  
+end  
+copy run start  
+  
+  
 ## TELNET 
   
 enable  
