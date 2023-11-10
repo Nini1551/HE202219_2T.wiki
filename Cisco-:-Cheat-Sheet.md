@@ -8,6 +8,7 @@ hostname **XXXXXXX**
   
 int **XXXXXXX**  
 ip address **X.X.X.X** 255.255.**X.X**  
+ip helper-address **SERVER_DHCP_IP**  
 no shutdown  
 exit  
   
@@ -30,6 +31,16 @@ default-information originate
 network **X.X.X.X**  
 passive-interface **AAA.N**
   
+exit
+  
+ip dhcp excluded-address **GATEWAY IP**  
+ip dhcp excluded-address **DNS SERVER IP**  
+  
+ip dhcp pool **XXXXXXX**  
+network **NETWORK IP** **255.255.255.X**  
+default-router **GATEWAY IP**  
+dns-server **DNS SERVER IP**  
+domain-name **XXXXXXX**  
 exit  
   
 end  
