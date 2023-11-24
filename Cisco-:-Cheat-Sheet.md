@@ -22,17 +22,6 @@ encapsulation dot1Q **N**
 ip address **X.X.X.X** 255.255.**X.X**  
 exit  
   
-ip route 0.0.0.0 0.0.0.0 **X.X.X.X**  
-  
-router rip  
-version 2  
-default-information originate  
-  
-network **X.X.X.X**  
-passive-interface **AAA.N**
-  
-exit
-  
 ip dhcp excluded-address **GATEWAY IP**  
 ip dhcp excluded-address **DNS SERVER IP**  
   
@@ -108,17 +97,6 @@ no switchport
 ip address **X.X.X.X** **255.255.X.X**  
 no shutdown  
   
-ip route 0.0.0.0 0.0.0.0 **X.X.X.X**  
-  
-router rip  
-version 2  
-default-information originate  
-  
-network **X.X.X.X**  
-passive-interface vlan **N**  
-  
-exit  
-  
 end  
 copy run start  
   
@@ -136,11 +114,44 @@ ip nat outside
 exit  
   
 ip nat inside source list **N** interface **X_OUT** overload  
-access-limit **N** permit **X.X.X.X_NETWORK** **0.0.X.X**  
+access-list **N** permit **X.X.X.X_NETWORK** **0.0.X.X**  
 /  
 ip nat inside source static **X.X.X.X_IN** **X.X.X.X_OUT**  
 /  
 ip nat inside source static tcp **X.X.X.X_IN** **PORT_IN** **X.X.X.X_OUT** **PORT_OUT**  
+  
+end  
+copy run start  
+  
+  
+## RIP
+enable  
+configure terminal  
+  
+ip route 0.0.0.0 0.0.0.0 **X**  
+router rip  
+version 2  
+defaut-information originate  
+  
+network **X.X.X.X** **0.0.X.X**  
+passive_interface **X** / vlan **N**
+exit  
+  
+end  
+copy run start  
+  
+  
+## OSPF
+enable  
+configure terminal  
+  
+ip route 0.0.0.0 0.0.0.0 **X**  
+router ospf **ID**  
+defaut-information originate  
+  
+network **X.X.X.X** **0.0.X.X**  
+passive_interface **X**  
+exit  
   
 end  
 copy run start  
