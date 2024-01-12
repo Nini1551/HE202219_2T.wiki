@@ -1,4 +1,4 @@
-HUYBRECHTS Louis, 2TL1
+HUYBRECHTS Louis, 2TL1  
 Pour les différentes situations, j'assume que les serveurs DNS et le serveur DHCP sont lancés.
 
 # Situation 1
