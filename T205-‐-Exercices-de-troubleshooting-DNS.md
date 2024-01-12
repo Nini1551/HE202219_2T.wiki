@@ -38,33 +38,35 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 
 ## Collecte des symptômes
 Tout d'abord, depuis le poste "Client-1", je teste la connexion à Internet via la commande **ping** vers l'url www.google.com : elle se fait sans problèmes.  
-![](https://github.com/Nini1551/HE202219_2T/blob/main/troubleshooting/DNS/situation1/ping_resolution.png)  
+![](https://github.com/Nini1551/HE202219_2T/blob/main/troubleshooting/DNS/situation2/ping_google.png)  
   
 Ca fait, je veux contacter le serveur DNS de l'intranet. Tout d'abord je le fais, toujours avec l'outil **ping**, via l'adresse ip du named serveur DNS soa (192.168.0.2), la connexion parvient toujours.  
-![](https://github.com/Nini1551/HE202219_2T/blob/main/troubleshooting/DNS/situation1/ping_resolution.png)  
+![](https://github.com/Nini1551/HE202219_2T/blob/main/troubleshooting/DNS/situation2/ping192_168_0_2.png)  
   
 Je dois donc contacter le serveur soa via l'adresse DNS. Pour ce, je vais voir la configuration du domaine sur le serveur même (etc/bind/formation.lab) où je trouve l'adresse DNS "soa.formation.lab".  
-![](https://github.com/Nini1551/HE202219_2T/blob/main/troubleshooting/DNS/situation1/ping_resolution.png)  
+![](https://github.com/Nini1551/HE202219_2T/blob/main/troubleshooting/DNS/situation2/formationlab.png)  
   
 Or, quand j'essaye l'outil ping via cette adresse sur le poste du client, ce service n'est pas reconnu.  
-![](https://github.com/Nini1551/HE202219_2T/blob/main/troubleshooting/DNS/situation1/ping_resolution.png)  
+![](https://github.com/Nini1551/HE202219_2T/blob/main/troubleshooting/DNS/situation2/ping_soaformationlab.png)  
   
 Pour plus d'informations, j'utilise la commande **nslookup** qui permet de récupérer les adresses ip d'un domaine via son nom DNS. Quand je fais la commande avec le nom de domaine _formation.lab_ et le nom du named serveur _soa.formation.lab_, le résolveur ne les trouve pas via l'erreur NXDOMAIN.  
-![](https://github.com/Nini1551/HE202219_2T/blob/main/troubleshooting/DNS/situation1/ping_resolution.png)  
+![](https://github.com/Nini1551/HE202219_2T/blob/main/troubleshooting/DNS/situation2/nslookup.png)  
   
 ## Description du problème
 
 Le problème vient ici du named serveur DNS (soa) du domaine internet formation.lab et plus particulièrement, il n'est pas reconnu par le résolveur DNS. En effet, je le démontre par le fait qu'on puisse connecter Internet mais aussi le serveur soa via son adresse ip depuis le client.
 
 En observant la configuration du résolveur (etc/bind/named.conf), on voit l'absence total de lien avec les zones du domaine formation.lab. Sans ce lien, le résolveur est incapable de contacter l'intranet.  
-![](https://github.com/Nini1551/HE202219_2T/blob/main/troubleshooting/DNS/situation1/ping_resolution.png)  
+![](https://github.com/Nini1551/HE202219_2T/blob/main/troubleshooting/DNS/situation2/resolver_namedconf1.png)  
+![](https://github.com/Nini1551/HE202219_2T/blob/main/troubleshooting/DNS/situation2/resolver_namedconf2.png)  
+![](https://github.com/Nini1551/HE202219_2T/blob/main/troubleshooting/DNS/situation2/resolver_namedconf3.png)  
   
 ## Proposition de solution
 La solution est donc simplement de rajouter la zone formation.lab dans le fichier de configuration du résolveur (etc/bind/named.conf) qui reprend, entre autre, l'adresse ip du named serveur DNS soa.  
-![](https://github.com/Nini1551/HE202219_2T/blob/main/troubleshooting/DNS/situation1/ping_resolution.png)  
+![](https://github.com/Nini1551/HE202219_2T/blob/main/troubleshooting/DNS/situation2/zone_formation.png)  
   
 Je redémarre ensuite le résolveur avec la commande **named -g**. Enfin, sur le poste du client, contacter le serveur soa.formation.lab fonctionne bien. L'erreur venait donc bien du résolveur sur lequel le named serveur n'était pas configuré.  
-![](https://github.com/Nini1551/HE202219_2T/blob/main/troubleshooting/DNS/situation1/ping_resolution.png)  
+![](https://github.com/Nini1551/HE202219_2T/blob/main/troubleshooting/DNS/situation2/ping_formationlab_solution.png)  
 
 # Situation 3
 L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut plus travailler sur le site intranet de l'entreprise.
