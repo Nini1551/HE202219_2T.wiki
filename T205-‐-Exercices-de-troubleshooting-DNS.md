@@ -17,6 +17,9 @@ Avec la commande **dig**, qui vérifie si un résolveur DNS arrive bien à retro
   
 Ainsi, j'observe que, depuis le client, j'arrive à entrer en contact avec Internet via une adresse IP mais pas un nom DNS. De plus, via la commande dig, j'ai observé que, en passant par l'adresse ip du résolveur (192.168.0.1), le résolveur arrive à contacter le serveur DNS de google via l'adresse url www.google.com.
 
+De plus, en utilisant **Wireshark**, un logiciel permettant de tracer et analyser toute requête sur le réseau, j'aperçois dans les informations partagée au client par le serveur DHCP l'absence d'un service DNS.
+![](https://github.com/Nini1551/HE202219_2T/blob/main/troubleshooting/DNS/situation1/wireshark.png) 
+
 ## Description du problème 
 
 Le problème vient donc bien de la reconnaissance du résolveur par le DHCP. Le résolveur fonctionne puisque, en passant par la commande dig, on a pu entrer en contact avec le serveur DNS de www.google.com mais le client n'arrive pas à communiquer avec le résolveur puisque la commande ping n'y fonctionne pas avec une adresse url DNS.  
