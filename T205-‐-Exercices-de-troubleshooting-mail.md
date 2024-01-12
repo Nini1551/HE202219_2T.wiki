@@ -15,7 +15,7 @@ Afin de vérifier que le service fonctionne bien, à l'aide de la command **ping
 ![](https://github.com/Nini1551/HE202219_2T/blob/main/troubleshooting/mail/situation1/ping_mail1.png)  
 ![](https://github.com/Nini1551/HE202219_2T/blob/main/troubleshooting/mail/situation1/ping_mail2.png)  
   
-Je vérifie alors les processus qui sont en train de fonctionner avec la commande **ps -A**. Or on voit bien que le protocole SMTP postfix, qui sert à l'envoi de mail et normalement présent au port 587, est absent.  
+Je vérifie alors les processus qui sont en train de fonctionner avec la commande **ps -A**. Or on voit bien que le protocole SMTP/postfix, qui sert à l'envoi de mail et normalement présent au port 587, est absent.  
 ![](https://github.com/Nini1551/HE202219_2T/blob/main/troubleshooting/mail/situation1/psA_fail.png)
 
 ## Description du problème
@@ -28,10 +28,34 @@ Je corrige dans le fichier de configuration du service postfix du serveur mail (
 ![](https://github.com/Nini1551/HE202219_2T/blob/main/troubleshooting/mail/situation1/mutt_send.png)  
 
 # Situation 2
+Les employés se plaignent de ne pas savoir consulter leurs mails via mutt.
 
 ## Collecte des symptômes
-Les employés se plaignent de ne pas savoir consulter leurs mails via mutt.
+
+Je tente tout d'abord d'envoyer, via l'utilitaire **mutt**, un mail avec l'utilisateur toto sur le poste "client-1" à l'utilisateur tutu. Comme prévu, j'y parviens. Mais le mail n'est pas reçu par l'utilisateur tutu sur le poste "client-2".  
+![](https://github.com/Nini1551/HE202219_2T/blob/main/troubleshooting/mail/situation2/mail_sent.png)  
+![](https://github.com/Nini1551/HE202219_2T/blob/main/troubleshooting/mail/situation2/mail_receive_fail.png)  
+  
+Afin de vérifier que le service fonctionne bien, à l'aide de la command **ping** qui permet de vérifier la bonne connexion avec un service et/ou une machine, je tente de rentrer en contact avec le nom DNS mail.formation.lab avec les deux postes clients. Ca fonctionne dans chaque cas.  
+![](https://github.com/Nini1551/HE202219_2T/blob/main/troubleshooting/mail/situation2/ping_mail1.png)  
+![](https://github.com/Nini1551/HE202219_2T/blob/main/troubleshooting/mail/situation2/ping_mail2.png)  
+  
+Je vérifie alors, sur les 2 postes clients, les processus qui sont en train de fonctionner avec la commande **ps -A**. Or on voit bien que le service dovecot, qui sert à la réception de mail et normalement présent au port 143 pour IMAP ou 110 pour POP3, est absent.  
+![](https://github.com/Nini1551/HE202219_2T/blob/main/troubleshooting/mail/situation2/psA1.png)  
+![](https://github.com/Nini1551/HE202219_2T/blob/main/troubleshooting/mail/situation2/psA2.png)  
 
 ## Description du problème
 
+Puisque les clients peuvent contacter le service mail.formation.lab et peuvent envoyer des mails, le problème vient donc du service dovecot qui pose problème. Il faut analyser le fichier de configuration dovecot (etc/dovecot/dovecot.conf). Il peut aussi être intéressant de regarder le journal d'erreurs du service dovecot ( /var/log/dovecot.log). J'y observe ainsi un problème de permission du service.
+![](https://github.com/Nini1551/HE202219_2T/blob/main/troubleshooting/mail/situation2/dovecotconf_fail.png)   
+![](https://github.com/Nini1551/HE202219_2T/blob/main/troubleshooting/mail/situation2/permission.png)   
+  
+
 ## Proposition de solution
+Il faut compléter le fichier de configuration : le problème vient d'une ligne manquante. _mail_privileged_group = mail_ qui permet l'accàs au service dovecot au répertoire où sont stockés les mails.  
+![](https://github.com/Nini1551/HE202219_2T/blob/main/troubleshooting/mail/situation1/dovecotconf_succes.png)   
+  
+Je teste maintenant l'envoi d'un mail avec l'utilisateur toto sur le poste "client_1" à l'utilisateur tutu. A l'aide de l'outil Wireshark, un logiciel permettant l'analyse des trames envoyées sur un réseau, je peux observer la bonne réception de ce mail par le serveur mail via le protocole IMAP.  
+![](https://github.com/Nini1551/HE202219_2T/blob/main/troubleshooting/mail/situation2/mail_sent.png)   
+![](https://github.com/Nini1551/HE202219_2T/blob/main/troubleshooting/mail/situation2/wireshark.png)   
+
