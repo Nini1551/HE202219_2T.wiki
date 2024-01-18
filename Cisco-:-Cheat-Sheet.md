@@ -148,6 +148,7 @@ configure terminal
 ip route 0.0.0.0 0.0.0.0 **X**  
 router ospf **ID**  
 defaut-information originate  
+auto-cost reference-bandwidth 1000  
   
 network **X.X.X.X** **0.0.X.X**  
 passive_interface **X**  
